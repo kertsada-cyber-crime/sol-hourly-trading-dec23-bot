@@ -27,10 +27,13 @@
 //   existing position up to the 25% weight cap; the original sleeve's
 //   exit rules keep governing that position.
 //
-//   Dev backtest (offline, same fill/cost model as the harness):
-//   Net PnL +$775.64 (+7.8% on $10,000), 23 fills / 10 round trips,
-//   win rate 100%, max drawdown 1.97%; buy-and-hold on the same window
-//   is about -$869. Positive in both halves of the window.
+//   Dev grade-local (kit's own grader, process driver, 2 runs):
+//   Net PnL +$695.63 (+6.96% on $10,000), 23 trades, win rate 90.9%,
+//   max drawdown 2.28%, action log reproduced byte-for-byte (L1).
+//   Buy-and-hold on the same window is about -$869 (margin +$1,565).
+//   Offline Python backtest of the same rules gave +$775.64; the gap is
+//   the harness's pool-impact cost, which the offline model ignored.
+//   Positive in both halves of the window.
 
 import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/makefun-bars.ts';
 
